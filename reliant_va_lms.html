@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Georgia',serif;background:#f8faff;min-height:100vh}
+.navy{color:#002147}.gold{color:#D4AF37}
+.btn-gold{background:linear-gradient(135deg,#D4AF37,#B8960C);color:#002147;border:none;border-radius:12px;font-weight:700;cursor:pointer;transition:opacity .2s}
+.btn-gold:hover{opacity:.88}
+.btn-navy{background:linear-gradient(135deg,#002147,#1a3a6e);color:#fff;border:none;border-radius:12px;font-weight:700;cursor:pointer;transition:opacity .2s}
+.btn-navy:hover{opacity:.88}
+.btn-outline{background:#fff;color:#002147;border:2px solid #002147;border-radius:12px;font-weight:700;cursor:pointer;transition:all .2s}
+.btn-outline:hover{background:#002147;color:#fff}
+input[type=text]{width:100%;padding:12px 16px;border:2px solid #e5e7eb;border-radius:12px;font-size:15px;font-family:inherit;outline:none;transition:border-color .2s}
+input[type=text]:focus{border-color:#D4AF37}
+.card{background:#fff;border-radius:16px;box-shadow:0 2px 12px rgba(0,33,71,.08);padding:24px}
+.progress-bar{height:8px;background:#e5e7eb;border-radius:99px;overflow:hidden}
+.progress-fill{height:100%;background:linear-gradient(90deg,#D4AF37,#B8960C);border-radius:99px;transition:width .4s}
+.badge{display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border-radius:99px;font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase}
+.badge-gold{background:rgba(212,175,55,.15);color:#B8960C;border:1px solid #D4AF37}
+.badge-green{background:#f0fdf4;color:#16a34a;border:1px solid #bbf7d0}
+.badge-locked{background:#f3f4f6;color:#6b7280}
+.chip-radio{display:block;width:100%;text-align:left;padding:11px 16px;border:2px solid #e5e7eb;border-radius:10px;background:#fff;cursor:pointer;font-size:14px;font-family:inherit;transition:all .15s;margin-bottom:8px}
+.chip-radio:hover{border-color:#002147;background:#f8faff}
+.chip-radio.selected{border-color:#002147;background:#002147;color:#fff}
+.chip-radio.correct{border-color:#16a34a;background:#f0fdf4;color:#166534}
+.chip-radio.wrong{border-color:#dc2626;background:#fef2f2;color:#991b1b}
+.chapter-row{display:flex;align-items:center;gap:16px;padding:16px;border:1.5px solid #e5e7eb;border-radius:14px;cursor:pointer;background:#fff;transition:all .2s;width:100%;text-align:left;margin-bottom:10px}
+.chapter-row:hover:not(:disabled){border-color:#D4AF37;box-shadow:0 4px 16px rgba(0,33,71,.1);transform:translateY(-1px)}
+.chapter-row:disabled{opacity:.55;cursor:not-allowed}
+.icon-circle{width:46px;height:46px;border-radius:12px;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:18px}
+.tab-btn{padding:10px 18px;border:none;border-radius:10px;font-size:14px;font-weight:700;cursor:pointer;font-family:inherit;transition:all .2s}
+.tab-btn.active{background:#002147;color:#fff}
+.tab-btn:not(.active){background:#fff;color:#888;border:1.5px solid #e5e7eb}
+.alert-success{background:#f0fdf4;border:2px solid #bbf7d0;border-radius:12px;padding:16px;color:#166534;text-align:center}
+.alert-fail{background:#fef2f2;border:2px solid #fecaca;border-radius:12px;padding:16px;color:#991b1b;text-align:center}
+.cert-wrap{background:linear-gradient(135deg,#D4AF37,#B8960C,#D4AF37);padding:3px;border-radius:20px;max-width:680px;margin:0 auto}
+.cert-inner{background:#fff;border-radius:18px;padding:40px}
+@media print{body{background:#fff}.no-print{display:none!important}.cert-wrap{box-shadow:none}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+const NAVY='#002147',GOLD='#D4AF37';
+
+const MODULES=[
+{id:'crm',title:'CRM Mastery',emoji:'🗂️',subtitle:'Podio · Follow Up Boss · BoltTrail · Fellow',
+ chapters:[
+  {title:'Intro to Real Estate CRMs',content:`<h3>Why CRMs Are Your Operational Backbone</h3><p>A CRM (Customer Relationship Management) system is the backbone of every high-performing real estate team. As a Reliant VA, your mastery determines the team's revenue.</p><h3>The Four Platforms</h3><ul><li><b>Podio</b> – Flexible workspace builder for custom lead pipelines</li><li><b>Follow Up Boss (FUB)</b> – Industry-leading lead routing and communication hub</li><li><b>BoltTrail</b> – Power dialing and lead engagement automation</li><li><b>Fellow</b> – Meeting management and accountability tracking</li></ul><h3>Key Principle: Data Integrity</h3><p>A CRM is only as powerful as the data inside it. Incomplete records, duplicate contacts, and stale tags silently kill deals. Your daily audit habit is what separates a Reliant VA from an average one.</p>`,
+   quiz:[{q:'The NAR reports that 80% of sales require how many follow-up attempts?',opts:['2+','3+','5+','10+'],ans:2},{q:'As a VA, your role in the CRM ecosystem is best described as:',opts:['Data entry clerk','Air traffic controller of the sales funnel','Marketing coordinator','Agent assistant'],ans:1},{q:'Which platform is primarily used for power dialing?',opts:['Podio','Follow Up Boss','BoltTrail','Fellow'],ans:2}]},
+  {title:'Podio: Workspaces & Apps',content:`<h3>Understanding Workspaces</h3><p>A Workspace in Podio is a dedicated environment for a specific business function — like a department within the company.</p><ul><li><b>Lead Management Workspace</b> – All inbound/outbound lead data</li><li><b>Transaction Workspace</b> – Active deals from contract to close</li><li><b>Agent Relations Workspace</b> – Agent KPIs and accountability</li></ul><h3>Your Daily Podio Workflow</h3><ol><li>Open the Leads App and filter by "New – Uncontacted"</li><li>Assign leads to the appropriate agent by geographic farm</li><li>Tag the lead with source (Facebook, Zillow, Direct Mail, etc.)</li><li>Set the initial follow-up task due TODAY</li><li>Log every action in the Activity Stream</li></ol><h3>⚠️ Critical: The Activity Stream</h3><p>Never make a call or send a text without logging it. The Activity Stream is your legal and operational record. If it's not logged, it didn't happen.</p>`,
+   quiz:[{q:'In Podio, the dedicated environment housing multiple Apps is called a:',opts:['Channel','Workspace','Pipeline','Dashboard'],ans:1},{q:'When a new lead enters Podio, what is the FIRST VA action?',opts:['Wait for agent to claim the lead','Filter by New-Uncontacted and assign immediately','Schedule a callback next week','Send automated email only'],ans:1},{q:'Why is logging every call in Podio\'s Activity Stream non-negotiable?',opts:['It auto-bills the client','It syncs to the agent\'s phone','It serves as your legal and operational record','It triggers automated replies'],ans:2}]},
+  {title:'Follow Up Boss: Inbox & Smart Lists',content:`<h3>The FUB Inbox — Your Command Center</h3><p>The Inbox in Follow Up Boss is your active workflow queue. Every lead interaction surfaces here.</p><p><b>Your Inbox SLA as a Reliant VA:</b></p><ul><li><b>New leads</b> → Contact within 5 minutes of entry</li><li><b>Replied leads</b> → Respond within 1 hour</li><li><b>Pending follow-ups</b> → Clear by end of business day</li></ul><h3>Smart Lists — Your Segmentation Engine</h3><p>Smart Lists are dynamic, auto-updating lead segments based on filters you define:</p><ul><li><i>"Hot Leads"</i> – Engaged in last 7 days + tagged "Buyer"</li><li><i>"Re-Engagement"</i> – No contact in 30+ days, still active</li><li><i>"Sphere of Influence"</i> – Past clients + referral sources</li></ul><h3>Power Tip: The "Claimed" Tag</h3><p>Always tag a lead as "Claimed" the moment an agent takes ownership. This prevents double-dialing and shows accountability in the audit log.</p>`,
+   quiz:[{q:'New inbound leads in FUB must be contacted within:',opts:['24 hours','Same business day','5 minutes','1 hour'],ans:2},{q:'Smart Lists are "smart" because they:',opts:['Use AI to predict buying intent','Are manually updated weekly','Auto-update based on defined filter criteria','Sync automatically with Podio'],ans:2},{q:'When an agent takes ownership of a lead, what tag should the VA immediately apply?',opts:['Active','Priority','Claimed','Assigned'],ans:2}]},
+  {title:'BoltTrail: Power Dialing',content:`<h3>What is Power Dialing?</h3><p>Power dialing allows you to call through a lead list sequentially without manually dialing. BoltTrail can handle 3–5x more calls per hour than manual dialing — enabling 80–100 daily touchpoints.</p><h3>Automated Follow-Up Sequences</h3><ul><li><b>Day 1:</b> Voicemail drop + Text SMS</li><li><b>Day 3:</b> Email drip #1 (market update)</li><li><b>Day 7:</b> Second call attempt</li><li><b>Day 14:</b> Email drip #2 (success story)</li><li><b>Day 30:</b> Re-engagement text</li></ul><h3>⚠️ Do Not Call Compliance</h3><p>Always scrub your dial list against the National DNC Registry before each session. BoltTrail has a built-in DNC filter — enable it. Violations carry fines up to <b>$43,792 per call</b>.</p>`,
+   quiz:[{q:'BoltTrail power dialing handles how many more calls per hour vs. manual dialing?',opts:['Same as manual','1–2x more','3–5x more','10x more'],ans:2},{q:'On Day 1 of the automated follow-up sequence, what fires after the power dial attempt?',opts:['Second call only','Email drip campaign','Voicemail drop + SMS text','Lead moved to Cold list'],ans:2},{q:'What is the maximum FTC fine per call for violating the Do Not Call Registry?',opts:['$5,000','$12,500','$43,792','$100,000'],ans:2}]},
+  {title:'Fellow: Meeting Management',content:`<h3>Why Meeting Management Matters</h3><p>Unstructured meetings are the #1 time waster in real estate operations. A 30-minute check-in with no agenda, no notes, and no action items is 30 minutes of lost production. Fellow eliminates this.</p><h3>Setting Up a Weekly Agent Check-In</h3><ol><li>Create recurring meeting: "Agent Name + Weekly Sync"</li><li>Build agenda template with Pipeline Review, Obstacles, Action Items</li><li>Share agenda 24 hours before the meeting</li><li>Log every commitment in Action Items during the meeting</li><li>Export summary to Podio Agent Relations Workspace after</li></ol><h3>The Accountability Loop</h3><p>Fellow creates a paper trail of commitments. If an agent claims they weren't told about a deadline, Fellow's timestamped records are your evidence.</p>`,
+   quiz:[{q:'Meeting agendas in Fellow should be shared how far in advance?',opts:['5 minutes before','Same day','24 hours before','48 hours before'],ans:2},{q:'The proactive weekly action item summary should be sent by when?',opts:['Monday morning','Wednesday midday','Friday end-of-day','Sunday evening'],ans:2},{q:'How does Fellow protect a VA when an agent disputes a missed deadline?',opts:['Fellow sends legal notices','Timestamped action items serve as documented evidence','Fellow records all calls','Fellow requires agent signatures'],ans:1}]}
+]},
+{id:'pm',title:'Project Management',emoji:'📋',subtitle:'GoHighLevel · Asana · Monday.com',
+ chapters:[
+  {title:'GoHighLevel: The All-in-One Sales Engine',content:`<h3>Understanding Sub-Accounts</h3><p>GHL operates on an Agency + Sub-Account model:</p><ul><li><b>Agency Account</b> – The Reliant master account with full admin access</li><li><b>Sub-Accounts</b> – Individual agent accounts managed centrally</li></ul><h3>Creating a New Sub-Account</h3><ol><li>Log into Agency Dashboard → Add Sub-Account</li><li>Enter business name, address, phone, timezone</li><li>Clone from the <b>Reliant Master Template</b></li><li>Assign the agent as Sub-Account user</li><li>Test funnel with a dummy lead before going live</li></ol><h3>GHL Pipeline Stages</h3><p>New Lead → Attempted Contact → Connected → Appointment Set → Appointment Completed → Under Contract → Closed Won / Closed Lost</p>`,
+   quiz:[{q:'In GHL, Sub-Accounts are best described as:',opts:['Completely separate platforms','Isolated client environments managed centrally from the Agency Account','Billing-only portals','Reseller accounts'],ans:1},{q:'New Sub-Accounts should always be cloned from:',opts:['GHL\'s default blank template','The most recent Sub-Account','The Reliant Master Template','A manually built template'],ans:2},{q:'Which pipeline stage follows "Appointment Set"?',opts:['Closed Won','Under Contract','Appointment Completed','Connected'],ans:2}]},
+  {title:'GHL Automations & Workflows',content:`<h3>Anatomy of a GHL Workflow</h3><ul><li><b>Trigger</b> – What starts the automation (Form Submitted, Tag Added, etc.)</li><li><b>Actions</b> – What happens next (Send SMS, Add to Pipeline, Wait X Days)</li><li><b>Conditions/Filters</b> – Rules that route leads differently</li></ul><h3>Standard Reliant Inbound Lead Workflow</h3><p>Trigger: Form Submitted → Tag "New-Inbound-[Source]" → Instant SMS to lead → Alert to agent → Add to Pipeline → Wait 5 min → If no "Contacted" tag → Escalation alert to VA → Enroll in 30-day nurture</p><h3>Troubleshooting Automations</h3><ol><li>Check Execution Log (Automations → Workflow → Execution History)</li><li>Verify trigger is connected to the funnel</li><li>Check if "Stop on Response" is halting the sequence</li><li>Confirm contact email/phone is valid</li></ol>`,
+   quiz:[{q:'What component of a GHL Workflow determines what initiates the sequence?',opts:['Action','Condition','Trigger','Filter'],ans:2},{q:'In the Reliant Workflow, what happens if there\'s no "Contacted" tag after 5 minutes?',opts:['Lead moved to Closed Lost','An escalation alert is sent to the VA','A second SMS fires','Workflow stops'],ans:1},{q:'First place to check when a GHL automation isn\'t firing?',opts:['Agent\'s email inbox','Execution Log in Workflow History','Contact\'s profile page','GHL billing dashboard'],ans:1}]},
+  {title:'Asana: Transaction Tracking',content:`<h3>Asana Project Structure</h3><p>Each transaction gets its own Project named: <b>[Address] – [Buyer/Seller] – [Agent Name]</b></p><p>Tasks are organized into sections:</p><ul><li><b>Pre-Contract</b> – Lead nurturing, showing coordination, offer prep</li><li><b>Under Contract</b> – Inspection, appraisal, title, loan milestones</li><li><b>Closing Week</b> – Final walkthrough, closing disclosure, wire coordination</li><li><b>Post-Close</b> – Review requests, referral follow-up, file archiving</li></ul><h3>Daily VA Tasks in Asana</h3><ul><li>Morning: Check "My Tasks" → "Due Today" view</li><li>Review overdue tasks and escalate immediately</li><li>Update task status after each action</li><li>@mention agent on tasks requiring their approval</li></ul>`,
+   quiz:[{q:'The correct Asana naming convention for a Reliant transaction is:',opts:['[Agent] – [Date] – [Deal Type]','[Address] – [Buyer/Seller] – [Agent Name]','[Lead Source] – [Agent] – [Price]','[Client Last Name] – [Contract Date]'],ans:1},{q:'Task Dependencies in Asana ensure:',opts:['Automatic title company notification','Tasks can only start after prerequisite tasks complete','Multiple owners per task','Auto-billing at each milestone'],ans:1},{q:'When an Asana task is overdue, the VA\'s immediate action is:',opts:['Delete and recreate the task','Escalate to appropriate team member immediately','Mark complete regardless','Wait until end of day'],ans:1}]},
+  {title:'Monday.com: Pipeline Visualization',content:`<h3>Monday.com Boards</h3><ul><li><b>Active Transactions Board</b> – All deals currently under contract</li><li><b>Agent Leaderboard</b> – Weekly production metrics by agent</li><li><b>Lead Source ROI Board</b> – Which marketing channels produce closings</li></ul><h3>Status Color Coding</h3><ul><li>🟢 <b>Green</b> = On Track</li><li>🟡 <b>Yellow</b> = At Risk</li><li>🔴 <b>Red</b> = Delayed</li></ul><h3>End-of-Day Routine (15 min)</h3><ol><li>Open Active Transactions Board</li><li>Update Status column for deals that progressed</li><li>Log Next Action for every deal</li><li>Flag Yellow/Red statuses with explanatory note</li><li>Alert agent if closing is within 7 days</li></ol><p>Send the Monday Dashboard link every <b>Friday by 4:00 PM</b> to the team lead.</p>`,
+   quiz:[{q:'Yellow status in Monday.com means:',opts:['Deal closed successfully','On track, no issues','At risk, requires attention','Deal has fallen through'],ans:2},{q:'Key difference: Asana handles ___, Monday.com provides ___.',opts:['Reporting; task execution','Task-level execution; portfolio-level executive view','They are interchangeable','Agent billing; transaction tracking'],ans:1},{q:'Monday.com Dashboard report goes to team lead every Friday by:',opts:['9:00 AM','12:00 PM','4:00 PM','5:00 PM'],ans:2}]},
+  {title:'Unified Operations Stack',content:`<h3>The Unified Data Flow</h3><ol><li><b>Lead Capture</b> → GHL Funnel fires</li><li><b>Lead Nurture</b> → GHL Workflow sequences</li><li><b>Appointment Set</b> → GHL Pipeline updates</li><li><b>Contract Signed</b> → VA creates Asana Transaction Project</li><li><b>Transaction Progress</b> → Daily updates in Asana + Monday.com</li><li><b>Deal Closes</b> → Monday "Closed Won," Asana archived, GHL tags "Past Client"</li></ol><h3>Master VA Dashboard Routine</h3><ul><li><b>7:30 AM</b> – Review GHL Inbox for overnight leads</li><li><b>8:00 AM</b> – Update Asana from yesterday's completions</li><li><b>8:30 AM</b> – Check Monday.com Red/Yellow flags</li><li><b>9:00 AM</b> – Begin BoltTrail power dial session</li><li><b>4:30 PM</b> – End-of-day Monday.com updates</li></ul><h3>The Non-Negotiable Rule</h3><p>If a lead or deal exists in only ONE platform, it's incomplete. Every significant event must be reflected across all relevant systems.</p>`,
+   quiz:[{q:'The VA creates an Asana Transaction Project at what stage?',opts:['When a new lead enters GHL','When appointment converts to contract','When closing date is confirmed','When agent requests it'],ans:1},{q:'The Non-Negotiable Rule states that every significant event must:',opts:['Be approved by team lead first','Be reflected across all relevant platforms','Be logged in GHL only','Be handled by the agent directly'],ans:1},{q:'According to the Master VA Routine, BoltTrail power dial starts at:',opts:['7:30 AM','8:00 AM','8:30 AM','9:00 AM'],ans:3}]}
+]},
+{id:'contracts',title:'Contract Operations',emoji:'📄',subtitle:'Listing Agreements · PSA · Addendums',
+ chapters:[
+  {title:'Real Estate Contract Fundamentals',content:`<h3>Disclaimer: Your VA Role</h3><p>As a VA, you <b>NEVER</b> provide legal advice or explain contract terms to clients. Your role is administrative: organizing, tracking deadlines, and flagging items for agent review.</p><h3>The Four Core Documents</h3><ul><li><b>Listing Agreement</b> – Contract between seller and agent/brokerage</li><li><b>Purchase & Sale Agreement (PSA)</b> – Contract between buyer and seller</li><li><b>Addendums</b> – Modifications or additions to the PSA</li><li><b>Disclosures</b> – Required legal notices</li></ul><h3>Key Dates to Track</h3><ul><li>Effective Date (when all parties signed)</li><li>Inspection Period End Date</li><li>Appraisal Contingency Deadline</li><li>Loan Commitment Deadline</li><li>Closing Date & Possession Date</li></ul>`,
+   quiz:[{q:'A VA\'s appropriate role regarding contract terms with clients is to:',opts:['Explain all terms clearly','Provide guidance when agent is unavailable','Organize, track deadlines, flag items — never provide legal advice','Sign documents on behalf of agent'],ans:2},{q:'Which document is the contract between buyer and seller?',opts:['Listing Agreement','Disclosure Statement','Purchase & Sale Agreement','Agency Disclosure'],ans:2},{q:'Which is NOT a key date the VA must track in every contract?',opts:['Inspection Period End Date','Agent\'s Commission Payment Date','Loan Commitment Deadline','Possession Date'],ans:1}]},
+  {title:'Listing Agreement: Anatomy',content:`<h3>Key Sections of a Listing Agreement</h3><ul><li><b>Parties Section</b> – Seller(s) full legal name(s), property address, agent/brokerage. VA: Verify names match the deed exactly.</li><li><b>Listing Price</b> – The agreed-upon asking price</li><li><b>Listing Period (Term)</b> – Typically 90–180 days. Set a 30-day expiration reminder.</li><li><b>Compensation/Commission</b> – Highly sensitive. Never discuss with third parties.</li><li><b>MLS Authorization</b> – Grants agent permission to list on MLS</li><li><b>Protection/Safety Clause</b> – If buyer who was shown property purchases it after listing expires, agent may still be owed commission. Duration typically 90 days post-expiration.</li><li><b>Agency Relationship</b> – Defines who the agent represents</li></ul><h3>VA Action Items After Receiving</h3><p>✓ Log all key dates in Asana and Monday.com · ✓ Verify names match deed · ✓ Set expiration reminder (30 days before) · ✓ Confirm MLS authorization signed · ✓ Upload to Google Drive</p>`,
+   quiz:[{q:'Why must seller names in the Listing Agreement match the deed exactly?',opts:['Required for MLS submission','Mismatched names can delay or kill a closing','Required for lockbox setup','Determines commission split'],ans:1},{q:'The Protection/Safety Clause protects the agent when:',opts:['Seller tries to cancel the listing','A buyer shown during the listing period buys after expiration','Both parties dual represent','Seller refuses repairs'],ans:1},{q:'How far in advance should the VA set a listing expiration reminder?',opts:['7 days','14 days','30 days','On expiration date'],ans:2}]},
+  {title:'Purchase & Sale Agreement: Contingencies',content:`<h3>What is a Contingency?</h3><p>A contingency is a condition that must be met for the sale to proceed. If unmet by the deadline, the protected party can typically cancel and recover their Earnest Money Deposit (EMD).</p><h3>The Three Major Contingencies</h3><ul><li><b>Inspection Contingency</b> – 7–14 days from Effective Date. Highest-risk deadline. Confirm inspection scheduled within 48 hours of contract execution.</li><li><b>Financing/Loan Contingency</b> – 21–30 days. Track with 5-day early warning in Asana.</li><li><b>Appraisal Contingency</b> – Ordered post-inspection; returned 10–14 days later. Low appraisals require immediate agent-seller strategy session.</li></ul><h3>The Earnest Money Deposit (EMD)</h3><p>Typically 1–3% of purchase price, held in escrow. A missing or delayed EMD is a contract default — escalate immediately if unconfirmed.</p>`,
+   quiz:[{q:'If a buyer misses the inspection contingency deadline, what typically happens?',opts:['Seller must reduce price','Buyer loses EMD permanently','Buyer\'s inspection protections are removed, putting EMD at risk','Contract auto-extends 7 days'],ans:2},{q:'How early should the VA set a warning for the Loan Contingency deadline in Asana?',opts:['1 day','3 days','5 days','7 days'],ans:2},{q:'When appraisal comes in BELOW the purchase price, the VA\'s immediate action is:',opts:['Cancel the contract','Alert agent immediately to coordinate a negotiation strategy with seller','Notify title company to adjust figures','Extend loan contingency automatically'],ans:1}]},
+  {title:'Addendums: Modifications & Special Provisions',content:`<h3>What Makes an Addendum Valid?</h3><ul><li>✓ Must reference the original contract (address, parties, effective date)</li><li>✓ Must be signed by ALL parties</li><li>✓ Must have a clear effective date</li><li>✓ Must specify exactly what it is changing in the PSA</li></ul><h3>Common Addendum Types</h3><ul><li><b>Repair/Inspection Addendum</b> – Lists specific repairs, dollar value, deadline, verification method</li><li><b>Closing Date Extension</b> – New closing date, reason, any per diem penalties. Must be executed BEFORE original closing date expires.</li><li><b>Financing Addendum</b> – Loan type, amount, interest rate cap, lender name</li><li><b>As-Is Addendum</b> – Buyer purchases in current condition, typically waives right to request repairs</li></ul><h3>VA Protocol for Every Addendum</h3><p>✓ Verify all signatures · ✓ Number chronologically · ✓ Update Asana deadlines · ✓ Update Monday.com if closing date changed · ✓ Save to Google Drive · ✓ Confirm to agent: "Addendum #[X] fully executed and filed."</p>`,
+   quiz:[{q:'For an addendum to be legally binding, which is NOT required?',opts:['All party signatures','Notarization by a notary','Reference to original contract','A clear effective date'],ans:1},{q:'A Closing Date Extension Addendum must be executed:',opts:['Within 48 hours of original closing date','Before the original closing date expires','Within 7 days after original closing date','Any time before deed is recorded'],ans:1},{q:'After a Repair Addendum is executed, what is the VA\'s Asana responsibility?',opts:['Create a new Asana project for negotiations','Update task deadlines to reflect new dates','Archive old project and start fresh','Notify title company directly'],ans:1}]},
+  {title:'Transaction Timeline Mastery',content:`<h3>The Master Transaction Timeline</h3><ul><li><b>Day 1:</b> EMD wire confirmation — escalate if not received by 3 PM</li><li><b>Day 2:</b> Inspection scheduled (confirm inspector + appointment)</li><li><b>Day 7:</b> Inspection response deadline</li><li><b>Day 14:</b> Appraisal ordered (confirm with lender)</li><li><b>Day 21:</b> Loan application deadline</li><li><b>Day 28:</b> Loan commitment deadline</li><li><b>Day 35–40:</b> Final walkthrough scheduled</li><li><b>Day 38:</b> Closing Disclosure received (legally required 3 days before closing)</li><li><b>Day 40:</b> Wire transfer instructions confirmed via phone</li></ul><h3>⚠️ Wire Fraud Warning</h3><p>NEVER send wire instructions via email without a phone verification call. Always call the title company directly using a number you look up independently — never from an email.</p>`,
+   quiz:[{q:'By what time on Day 1 should the VA escalate if EMD wire is unconfirmed?',opts:['9:00 AM','12:00 PM','3:00 PM','5:00 PM'],ans:2},{q:'The Closing Disclosure must legally be received how many days before closing?',opts:['1 day','2 days','3 days','5 days'],ans:2},{q:'The correct wire transfer verification protocol is:',opts:['Confirm via email with digital signature','Copy instructions from original contract','Call title company directly using a number looked up independently','Have the agent handle all wire confirmations'],ans:2}]}
+]},
+{id:'leads',title:'Lead Life Cycle',emoji:'🎯',subtitle:'Inbound · Outbound · Speed to Lead · Scrubbing',
+ chapters:[
+  {title:'Understanding the Lead Life Cycle',content:`<h3>The 7 Stages of the Real Estate Lead Life Cycle</h3><ol><li><b>Lead Generation</b> – Facebook Ads, Google PPC, Zillow, direct mail, referrals</li><li><b>Lead Capture</b> – Info collected via GHL funnel, phone, or manual entry</li><li><b>Initial Contact</b> – The 5-Minute Rule applies here</li><li><b>Qualification</b> – Using the LPMAMA framework</li><li><b>Nurture</b> – 0–3 months: weekly · 3–6 months: bi-weekly · 6–12 months: monthly · 12+ months: annual</li><li><b>Appointment → Contract</b> – Hot leads convert to showings, then offers, then contracts</li><li><b>Closed or Disqualified</b> – All leads must have a disposition</li></ol><h3>The LPMAMA Qualification Framework</h3><ul><li><b>L</b>ocation · <b>P</b>rice · <b>M</b>otivation · <b>A</b>gent · <b>M</b>ortgage · <b>A</b>ppointment</li></ul>`,
+   quiz:[{q:'MIT research shows contact rates drop 100x if you wait more than ___ minutes vs. less than 1 minute.',opts:['2','5','10','30'],ans:1},{q:'In LPMAMA, the second "A" stands for:',opts:['Availability','Area','Appointment','Amount'],ans:2},{q:'A lead 4 months from transacting belongs in which nurture sequence?',opts:['Weekly hot follow-up','Bi-weekly warm nurture','Monthly long-term drip','Annual check-in'],ans:1}]},
+  {title:'Inbound vs. Outbound Lead Strategy',content:`<h3>Inbound Leads: They Raised Their Hand</h3><p>Inbound leads have self-identified by taking an action. They are statistically <b>5–10x more likely to convert</b> than cold outbound leads.</p><p><b>Inbound Protocol:</b> Contact within 5 minutes · Match their energy · Qualify with LPMAMA · Set appointment in same call · Send confirmation text immediately</p><h3>Outbound Leads: You're Interrupting Their Day</h3><p>Generated through cold calling expired listings, FSBOs, geographic farming, or purchased lists. Lower initial intent, longer sales cycle.</p><p><b>Opening Script:</b> "Hi [Name], my name is [VA Name] calling on behalf of [Agent]. I'm not calling to list your home today — I'm calling because our team just sold a home in your neighborhood. Do you have 60 seconds?"</p><h3>Critical: CRM Tagging</h3><ul><li>Inbound: Tag "Inbound-[Source]" + Priority Level</li><li>Outbound: Tag "Outbound-[List Type]" + Campaign Name</li></ul>`,
+   quiz:[{q:'Inbound leads are how much more likely to convert than cold outbound leads?',opts:['2–3x','5–10x','15–20x','Same rate'],ans:1},{q:'Key difference in approaching outbound vs. inbound leads:',opts:['Outbound needs faster contact','Inbound needs written intro first','Outbound requires compelling value prop because you\'re interrupting','Approaches are identical'],ans:2},{q:'Why tag leads differently as Inbound vs. Outbound in the CRM?',opts:['Helps agents know which leads to avoid','Allows ROI tracking by lead source later','Auto-adjusts follow-up timeline','Required by MLS for compliance'],ans:1}]},
+  {title:'Lead Scrubbing: Data Quality',content:`<h3>The 5-Step Lead Scrubbing Process</h3><ol><li><b>Phone Validation</b> – Use NumVerify or BoltTrail DNC checker. Remove disconnected, DNC, VoIP/fake numbers</li><li><b>Email Validation</b> – Use NeverBounce or ZeroBounce. Remove invalid addresses and catch-all domains</li><li><b>Duplicate Check</b> – Search FUB and Podio by phone AND email before entering</li><li><b>Lead Scoring</b> – Score 1–5: 5=Pre-approved+specific timeline · 4=Verbally interested · 3=Responding, unclear timeline · 2=Minimal engagement · 1=No response after 3 attempts</li><li><b>CRM Entry Standards</b> – First+Last Name, phone as (555) 555-5555, email lowercase, approved tags only</li></ol><h3>Why Scrubbing Matters</h3><p>Duplicates create inaccurate reporting, confuse agents, and cause compliance issues. Dirty data is the silent deal-killer.</p>`,
+   quiz:[{q:'The primary purpose of lead scrubbing is:',opts:['Reduce leads so agents aren\'t overwhelmed','Clean, verify, and qualify data so dirty data doesn\'t kill productivity','Auto-score leads using AI','Comply with MLS regulations'],ans:1},{q:'Sequential digits like 555-1234 signal what type of number?',opts:['Google Voice number','Business landline','VoIP/fake number with low legitimacy','International number'],ans:2},{q:'A pre-approved lead with specific timeline and high engagement gets what score?',opts:['3','4','5','Depends on agent preference'],ans:2}]},
+  {title:'Speed to Lead: The 5-Minute Rule',content:`<h3>The Research</h3><ul><li><b>MIT Study:</b> Contacting within 5 minutes = 100x more likely to reach lead vs. waiting 30 minutes</li><li><b>Harvard Business Review:</b> Contact within 1 hour = 7x more likely to qualify than waiting 2 hours</li><li><b>Industry benchmark:</b> Average agent takes 47 hours to respond to a new lead</li></ul><h3>The Reliant 5-Minute Protocol</h3><ul><li><b>T+0:00</b> – Lead enters GHL, BoltTrail fires instant text</li><li><b>T+0:30</b> – VA receives alert notification</li><li><b>T+1:00</b> – VA reviews lead data and attempts call</li><li><b>T+3:00</b> – No answer: leave voicemail + send SMS</li><li><b>T+5:00</b> – Log all attempts in FUB + Podio</li></ul><h3>Weekly Metric: Average Lead Response Time (ALRT)</h3><p>Goal: Under 5 minutes for <b>90%+</b> of all inbound leads.</p>`,
+   quiz:[{q:'MIT study: Contacting within 5 minutes vs. 30 minutes makes you how much more likely to reach the lead?',opts:['10x','50x','100x','7x'],ans:2},{q:'At T+3:00 minutes with no answer, the VA should:',opts:['Attempt a second call immediately','Mark lead as Unresponsive','Leave voicemail AND send SMS','Escalate to the agent'],ans:2},{q:'Reliant\'s Speed to Lead performance goal is under 5 minutes for what percentage of inbound leads?',opts:['50%','75%','90%+','100%'],ans:2}]},
+  {title:'Lead Disposition & Re-Engagement',content:`<h3>Lead Disposition Statuses</h3><p><b>New</b> · <b>Attempted</b> · <b>Connected</b> · <b>Nurturing</b> · <b>Hot</b> · <b>Appointment Set</b> · <b>Under Contract</b> · <b>Closed</b> · <b>Long-Term</b> (6+ months) · <b>Dead</b> (definitively not moving forward) · <b>DNC</b> (Do Not Contact — honor immediately)</p><h3>Re-Engagement Playbook</h3><ul><li><b>Market Event:</b> "Hi [Name], home prices in [Area] just rose X% — given your search criteria, I wanted to update you."</li><li><b>Anniversary:</b> "Hi [Name], it's been 6 months since we connected. Are you still watching [Area]?"</li><li><b>Life Events:</b> Job change, new baby, marriage — these often trigger moves</li></ul><h3>The 7-Touch Minimum</h3><p>Most real estate decisions require 7+ meaningful touchpoints. After 7 touches with no response: move to monthly long-term sequence — <b>not disqualified</b>.</p>`,
+   quiz:[{q:'A lead who won\'t transact for 8 months but is genuinely interested should be given what status?',opts:['Dead','DNC','Long-Term','Attempted'],ans:2},{q:'After 7 attempted touches with no response, the lead should:',opts:['Be permanently marked Dead','Move to monthly long-term sequence — not disqualified','Be contacted once per year','Transfer to a different agent'],ans:1},{q:'Which is an example of a "Market Event" re-engagement trigger?',opts:['Sending a birthday card','Anniversary check-in after 6 months','Notifying about price increase in their target area','Mailing a holiday gift basket'],ans:2}]}
+]},
+{id:'mindset',title:"The 'Reliant VA' Mindset",emoji:'🧠',subtitle:'Time-Blocking · Proactive Reporting · Client Expectations',
+ chapters:[
+  {title:'The Professional VA Identity',content:`<h3>Employee vs. Professional</h3><ul><li>An employee does what they're told. A professional anticipates what needs to be done.</li><li>An employee waits for problems. A professional identifies problems before they become crises.</li><li>An employee clocks hours. A professional delivers outcomes.</li></ul><h3>The Reliant VA's Non-Negotiables</h3><ul><li><b>Reliability</b> – When you say you'll do something, it's done — or you've communicated an updated timeline before the deadline</li><li><b>Proactivity</b> – Agents should never have to ask "What's the status of X?"</li><li><b>Accountability</b> – Own mistakes immediately, present a corrective action plan, follow through</li><li><b>Continuous Learning</b> – 1 hour of professional development per week minimum</li></ul><h3>Your Professional Identity</h3><p>"I am the operational backbone of this team. My accuracy and speed protect deals worth hundreds of thousands of dollars. I don't just complete tasks — I anticipate them."</p>`,
+   quiz:[{q:'Key behavioral difference between employee mindset vs. professional mindset:',opts:['Employee works harder than professional','Professional anticipates problems and acts before being asked; employee waits to be told','Professional works fewer hours but charges more','Employee is more reliable because they follow instructions exactly'],ans:1},{q:'When an agent has to ask "What\'s the status of X?" — this indicates:',opts:['The agent is being micromanaging','The VA has already failed at their proactivity standard','Normal weekly check-in behavior','VA should respond with detailed written report'],ans:1},{q:'Minimum professional development commitment for a Reliant VA:',opts:['30 min/month','1 hour/week','2 hours/week','1 hour/month'],ans:1}]},
+  {title:'Time-Blocking: The High-Performance Day',content:`<h3>The Reliant VA Ideal Daily Schedule</h3><ul><li><b>7:00–7:30 AM</b> – Morning Prep: Review GHL, FUB, Asana overdue tasks, Monday.com red flags. Identify top 3 priorities.</li><li><b>7:30–9:00 AM</b> – Deep Work Block #1: Contract review, Asana updates, CRM data entry. Phone on Do Not Disturb.</li><li><b>9:00–11:00 AM</b> – Power Dial Block: BoltTrail session from FUB Smart Lists. Guard this block fiercely.</li><li><b>11:00–11:30 AM</b> – Communication Window: Respond to emails, Slack, agent questions.</li><li><b>1:00–3:00 PM</b> – Deep Work Block #2: Fellow agendas, Monday.com reports, special projects.</li><li><b>4:30–5:00 PM</b> – End-of-Day Shutdown: Update all platforms, send proactive status reports.</li></ul><h3>The "Reactive Tax"</h3><p>Every interruption to deep work costs <b>23 minutes</b> of re-engagement time. Guard your deep work blocks.</p>`,
+   quiz:[{q:'Research shows it takes how long to fully re-engage after an interruption?',opts:['5 minutes','10 minutes','23 minutes','45 minutes'],ans:2},{q:'The 9:00–11:00 AM Power Dial Block should contain:',opts:['Email responses and Slack messages','Contract review and addendum drafting','BoltTrail outbound calls from FUB Smart Lists','Monday.com report building'],ans:2},{q:'The 12:30–1:00 PM Lunch is labeled "Non-Negotiable" because:',opts:['Required by Philippine labor law','Recharging is essential for afternoon performance — skipping depletes cognitive capacity','When automated systems run updates','US market is closed during this time'],ans:1}]},
+  {title:'Proactive Reporting',content:`<h3>Three Types of VA Reports</h3><ul><li><b>Daily Status Update</b> (5 min, sent by 5 PM) – Leads contacted, appointments set, transactions updated, issues flagged, tomorrow's top 3. 8–10 bullets max.</li><li><b>Weekly Performance Summary</b> (15 min, sent Friday 4 PM) – Leads worked, Average Response Time, action item completion rate, deals progressed, obstacles and resolutions, next week goals.</li><li><b>Red Flag Alert</b> (Immediate, as needed) – "ALERT: [Agent Name]'s inspection contingency expires TOMORROW and no inspector has been confirmed. Awaiting your instruction."</li></ul><h3>Why Agents Trust Proactive VAs</h3><p>When you report proactively, you become the agent's organizational brain — tracking what they cannot. That is irreplaceable.</p>`,
+   quiz:[{q:'When should a Red Flag Alert be sent?',opts:['In the end-of-day daily update','In the Friday weekly summary','Immediately when a problem is identified — never saved for later','Only when the team lead requests a status check'],ans:2},{q:'The Daily Status Update should be at most:',opts:['A comprehensive paragraph per topic','8–10 bullet points — no more than 5 minutes to read','One sentence per category','As long as needed'],ans:1},{q:'The core strategic reason for proactive reporting is:',opts:['Satisfies agent\'s micromanagement','Creates billing paper trail','Positions the VA as agent\'s organizational brain — makes them irreplaceable','Fulfills weekly accountability requirement'],ans:2}]},
+  {title:'Managing Client Expectations',content:`<h3>The Four Expectation Categories</h3><ul><li><b>Scope</b> – What will you do? What won't you do? Be explicit on Day 1.</li><li><b>Availability</b> – When are you reachable? What's your response SLA?</li><li><b>Timeline</b> – How long do tasks take? Never say "I'll get to that" without a specific time commitment. Under-promise, over-deliver.</li><li><b>Quality</b> – What does "done" look like? Confirm before completing complex tasks.</li></ul><h3>The Expectation Gap</h3><p>The "Expectation Gap" is the space between what the client thinks they'll receive and what they actually receive. Close this gap BEFORE it opens — not after dissatisfaction sets in.</p><h3>When You Can't Meet an Expectation</h3><p>24 hours before a potential miss: "[Agent Name], I want to flag that [Task X] is taking longer than expected due to [specific reason]. I will have it by [new specific time]. Does this work for you?"</p>`,
+   quiz:[{q:'The "Expectation Gap" is:',opts:['Difference between what agent promises sellers vs. what is delivered','Gap between what client expects and what they receive — close it proactively','Communication gap in different timezones','Difference between asking price and final sale price'],ans:1},{q:'If you estimate a task will take 2 hours, you should commit to:',opts:['1.5 hours (push yourself)','2 hours exactly','3 hours (under-promise, over-deliver)','Ask agent how long they expect'],ans:2},{q:'If you\'re going to miss a deadline, communicate this:',opts:['After deadline with full explanation','24 hours before the miss with a specific new completion time','At end of day in daily status report','Only if agent asks about the task'],ans:1}]},
+  {title:'Resilience & Long-Term Career Growth',content:`<h3>The Remote Work Integrity Code</h3><ul><li><b>Clock what you work, work what you clock.</b> Time tracking reflects your honesty.</li><li><b>The result matters more than the activity.</b> Don't confuse busy with productive.</li><li><b>When you don't know, say so immediately.</b> "I'm not sure, but I'll find out by [time]" is always right.</li><li><b>Never fabricate a report.</b> If a call wasn't made, don't log it.</li></ul><h3>Burnout Prevention</h3><ul><li>Protect your off-hours — close work apps when the day ends</li><li>Keep a "Win Log" — note every deal that closes, every problem you solved</li><li>Ask for quarterly feedback: "On a scale of 1–10, how confident are you in my work?"</li></ul><h3>Reliant VA Career Ladder</h3><p><b>Level 1:</b> Task Executor · <b>Level 2:</b> System Operator · <b>Level 3:</b> Operations Manager (owns pipeline, improves processes) · <b>Level 4:</b> Senior VA/Team Lead</p>`,
+   quiz:[{q:'When a VA doesn\'t know the answer to an agent\'s question, the correct response is:',opts:['Give best guess to maintain confidence','Say "I\'m not sure, but I\'ll find out and have an answer by [specific time]"','Refer agent to a colleague','Delay answering until fully researched'],ans:1},{q:'The burnout prevention practice involving tracking wins and reviewing them monthly is:',opts:['Time-blocking','The Fellow accountability system','A personal "Win Log"','Weekly performance reviews'],ans:2},{q:'The key distinction between Level 2 (System Operator) and Level 3 (Operations Manager):',opts:['Level 3 earns more and works fewer hours','Level 3 owns the pipeline and proactively improves processes — not just runs them','Level 3 manages other VAs full-time','Level 3 works exclusively with senior agents'],ans:1}]}
+]},
+{id:'comms',title:'Agent Communication',emoji:'💬',subtitle:'Scripts · Tough Conversations · Answering Agents',
+ chapters:[
+  {title:'The Answering Agents Framework',content:`<h3>Why Communication Scripts Matter</h3><p>Scripts are like a pilot's checklists — experienced pilots use them not because they don't know the procedure, but because when it matters most, you want to rely on preparation, not improvisation.</p><h3>The 5 Core Communication Principles</h3><ol><li><b>Acknowledge Before Defending</b> – The first response must acknowledge the agent's experience. Wrong: "I did call — your number went to voicemail." Right: "I understand this is frustrating. Let me pull the logs."</li><li><b>Evidence Over Emotion</b> – In disagreements, facts win. Have your CRM logs, timestamps, and activity records ready.</li><li><b>Solution Forward</b> – Every problem communication must end with a specific plan, not just an apology.</li><li><b>Empathy + Accountability</b> – "I understand why you're concerned AND I take full responsibility AND here is the corrective action."</li><li><b>Tone Matching</b> – Mirror the agent's communication style, not their emotional state.</li></ol>`,
+   quiz:[{q:'When an agent is frustrated, what is the FIRST thing a VA should do?',opts:['Provide evidence you did your job','Acknowledge the agent\'s experience before defending','Escalate to team lead to mediate','Send a written apology via email'],ans:1},{q:'Every problem communication must end with:',opts:['A sincere apology','Request for understanding given circumstances','A specific, actionable plan to prevent recurrence','A review of VA performance metrics'],ans:2},{q:'When the agent is in an urgent state, the VA should match:',opts:['The agent\'s emotional intensity','The agent\'s urgency level — not their emotional state','Both communication style and emotional state equally','A calm, measured pace regardless'],ans:1}]},
+  {title:'Script: Explaining a Missed Follow-Up',content:`<h3>The RELIANT Script (4 Steps)</h3><ol><li><b>Acknowledge Immediately</b> – "[Agent Name], I hear you, and I understand your frustration. There was a gap in the follow-up process, and I am taking full ownership of that."</li><li><b>Present the Audit</b> – "I have reviewed the activity logs in [FUB/Podio]. Here is what I found: [Lead Name] entered the pipeline on [Date/Time]. [Describe exactly where the gap occurred — be specific, not vague]."</li><li><b>Commit to Corrective Action</b> – <i>"I understand your frustration, [Agent Name]. I have audited the logs and identified the bottleneck; here is the plan to ensure this doesn't happen again: [Specific action 1]. [Specific action 2]. I will report back on implementation by [Date/Time]."</i></li><li><b>Recover the Lead</b> – "Additionally, I am attempting to re-engage [Lead Name] right now using the re-engagement sequence. I'll update you within the hour."</li></ol><h3>What NOT to Promise</h3><p>Never say "This will never happen again" without a structural change to back it up. Empty promises destroy trust faster than the original mistake.</p>`,
+   quiz:[{q:'After acknowledging the agent\'s frustration, what is the SECOND step in the RELIANT script?',opts:['Promise it will never happen again','Present the audit — specific CRM log data showing exactly where the gap occurred','Ask agent to calm down first','Suggest agent contact the lead directly'],ans:1},{q:'Why should a VA NEVER promise "This will never happen again" without a structural change?',opts:['Sets unrealistically high standard','Empty promises destroy trust faster than the original mistake','Creates legal liability for the VA','Agent won\'t believe it anyway'],ans:1},{q:'Complete the Reliant Script: "I have audited the logs and identified the bottleneck; here is the plan: ___"',opts:['I will be more careful in the future.','[Specific action 1]. [Specific action 2]. I will report back on implementation by [Date/Time].','Please allow me to review before committing.','I am reviewing my daily schedule to accommodate this.'],ans:1}]},
+  {title:'Script: Requesting a CMA Deadline Extension',content:`<h3>The Extension Script</h3><p>"[Agent Name], I want to give you a heads-up. I'm in the middle of the CMA for [Address] and want to be transparent: to deliver the quality this listing presentation requires, I need until [specific new time] rather than [original time]. I'm currently completing [specific section] and will have the full document to you by [new time]. Does this work with your presentation prep timeline?"</p><h3>Key Elements of This Script</h3><ul><li>✓ <b>Proactive</b> (called before missing the deadline)</li><li>✓ <b>Specific</b> (named the new deadline precisely)</li><li>✓ <b>Explained</b> the work remaining</li><li>✓ <b>Verified</b> it works for them (asked, not assumed)</li><li>✓ <b>Quality-framed</b> (not excuse-focused)</li></ul><h3>If Agent Says "No, I need it by 3 PM"</h3><p>"Understood completely. I'll prioritize the critical comparable sections — active listings and last 90 days of solds — and have those to you by 3 PM. I'll flag which sections need your review before the presentation."</p>`,
+   quiz:[{q:'Most important element when requesting a CMA deadline extension:',opts:['Full explanation of everything that went wrong','A specific new deadline time — not a vague "I need more time"','An apology for poor time management','Request to simplify the CMA'],ans:1},{q:'When agent says "No, I need it by 3 PM," the correct response is:',opts:['Apologize and try your best','Prioritize critical sections, deliver by 3 PM, flag what needs review before presentation','Ask for just 15 more minutes as compromise','Deliver incomplete version without flagging what\'s missing'],ans:1},{q:'Why is requesting an extension better than rushing to deliver a sloppy CMA?',opts:['Easier to apologize for lateness than poor quality','Agents prefer shorter deadline over quality document','A sloppy CMA can cost the agent the listing — quality protects their business outcome','Requesting extensions builds rapport'],ans:2}]},
+  {title:'Script: Reporting Low Lead Quality',content:`<h3>The Lead Quality Script</h3><p><i>"I've noticed the lead source [Source Name] is producing lower engagement this week. Should we pivot the script or adjust the targeting filters?"</i></p><h3>The Full Professional Version</h3><p>"[Agent Name], I want to flag something I've identified in this week's lead data. The [Source] campaign has generated [X] leads over [14] days. Here's what I'm seeing:</p><ul><li>Answer rate: [X]% (benchmark: [Y]%)</li><li>Appointment set rate: [X]% (benchmark: [Y]%)</li><li>DNC requests: [X] (higher than normal)</li></ul><p>I'd recommend we either: (A) Pause the campaign and review targeting with the marketing team, or (B) Test a different opening script for the next 100 dials. What's your preference?"</p><h3>When Agent is Emotionally Invested</h3><p>Frame it as: "I want to make sure every dollar you're investing is working as hard as possible. This data suggests we may be able to optimize. Would you like me to put together a comparison of this campaign vs. our last one?"</p>`,
+   quiz:[{q:'Complete the Reliant Lead Quality script: "I\'ve noticed the lead source [Source] is producing lower engagement this week. Should we ___?"',opts:['Cancel this lead source immediately?','Pivot the script or adjust the targeting filters?','Increase our dial attempts to compensate?','Add more VAs to work through the list?'],ans:1},{q:'Why present data with benchmark comparisons when reporting low lead quality?',opts:['Benchmarks are required in weekly reports','Shows you know what "normal" looks like — demonstrates expertise, not just a complaint','Required by the marketing company','Allows agent to report issue to leadership'],ans:1},{q:'When an agent is emotionally invested in their campaign, how should the VA frame the concern?',opts:['Avoid the conversation until campaign ends','Present data without context, let agent decide','Frame it as protecting their investment and offer a comparative analysis','Escalate directly to team lead'],ans:2}]},
+  {title:"Script: Handling 'I'm Too Busy to Talk'",content:`<h3>Scenario A: Agent on Showings (Immediate)</h3><p><b>Script:</b> "No problem at all — I'll handle everything I can independently and text you the 2 items that need your input. You can respond whenever you have 90 seconds. Go get that deal!"</p><p>Then text: "[Agent Name]: Two items for you when you have 90 seconds: (1) [Item + what you need]. (2) [Item + what you need]. I've handled everything else."</p><h3>Scenario C: Persistent Unresponsiveness (24+ hours)</h3><p><b>Script:</b> "[Agent Name], I want to respect your time and keep things moving. I have [X] items needing your input before [deadline]. I'll list them by urgency. If I don't hear back by [specific time], I'll [specific safe action] to keep things on track. Just let me know if that plan works."</p><h3>The Golden Rule</h3><p>When agents are busy, they need information in the smallest, most actionable format possible. Never send a paragraph when a bullet point will do. Never ask for a 10-minute call when a 90-second text will resolve it.</p>`,
+   quiz:[{q:'When agent says "I\'m with clients, can\'t talk," the ideal VA response is:',opts:['"I\'ll call back in 20 minutes."','"No problem — I\'ll handle what I can and text you the 2 items that need your input. Respond when you have 90 seconds."','"This is urgent — can you take just 2 minutes?"','"I\'ll email everything right now so you have a record."'],ans:1},{q:'When critical items have been pending 24+ hours, what should the VA include in the follow-up?',opts:['A complaint about lack of responsiveness','Items by urgency, specific response deadline, and what safe action VA will take if no response','Request for formal meeting to address communication issues','Only the single most urgent item'],ans:1},{q:'According to the Golden Rule for busy agents, when should the VA request a 10-minute call?',opts:['For all updates regardless of complexity','Whenever there are more than 3 items to discuss','Only when a brief text cannot adequately resolve the situation','Never — all communication should be async text'],ans:2}]}
+]}
+];
+
+let state={
+  screen:'landing', // landing, dashboard, module, chapter, certificate
+  paid:false,
+  userName:'',
+  nameInput:'',
+  paying:false,
+  activeModuleIdx:null,
+  activeChapterIdx:null,
+  chapterView:'content', // content, quiz
+  progress:{crm:[],pm:[],contracts:[],leads:[],mindset:[],comms:[]},
+  quizAnswers:{},
+  quizSubmitted:false,
+  quizResults:null
+};
+
+function render(){
+  const app=document.getElementById('app');
+  app.innerHTML='';
+  if(!state.paid){app.appendChild(renderLanding());return;}
+  if(state.screen==='certificate'){app.appendChild(renderCertificate());return;}
+  if(state.screen==='module'){app.appendChild(renderModule());return;}
+  if(state.screen==='chapter'){app.appendChild(renderChapter());return;}
+  app.appendChild(renderDashboard());
+}
+
+function renderLanding(){
+  const div=document.createElement('div');
+  div.style.cssText='min-height:100vh;background:linear-gradient(135deg,#002147 0%,#001030 100%);display:flex;align-items:center;justify-content:center;padding:20px;';
+  div.innerHTML=`
+    <div style="max-width:480px;width:100%;">
+      <div style="text-align:center;margin-bottom:32px;">
+        <div style="display:inline-flex;align-items:center;gap:8px;padding:8px 18px;border-radius:99px;background:rgba(212,175,55,.15);border:1px solid #D4AF37;margin-bottom:20px;">
+          <span style="font-size:16px;">🛡️</span>
+          <span style="font-size:12px;font-weight:700;letter-spacing:.1em;color:#D4AF37;text-transform:uppercase;">Reliant Real Estate Operations</span>
+        </div>
+        <h1 style="font-size:48px;font-weight:900;color:#fff;line-height:1.1;margin-bottom:12px;">Real Estate VA<br><span style="color:#D4AF37;">Masterclass</span></h1>
+        <p style="color:rgba(255,255,255,.7);font-size:16px;line-height:1.6;">The complete professional training program for Reliant Virtual Assistants. Master CRM tools, contracts, lead systems, and elite communication.</p>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:24px;">
+        ${[['📚','6 Core Modules + 30 Chapters'],['🎯','Interactive Quizzes per Chapter'],['🏆','Completion Certificate'],['⏱️','Self-Paced Learning']].map(([e,t])=>`<div style="display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:10px;background:rgba(255,255,255,.05);"><span style="font-size:16px;">${e}</span><span style="color:rgba(255,255,255,.8);font-size:13px;font-weight:500;">${t}</span></div>`).join('')}
+      </div>
+      <div class="card" style="border-radius:20px;">
+        <div style="text-align:center;margin-bottom:20px;">
+          <p style="color:#888;font-size:12px;letter-spacing:.1em;text-transform:uppercase;margin-bottom:4px;">One-Time Investment</p>
+          <p style="font-size:48px;font-weight:900;color:#002147;line-height:1;">₱2,500</p>
+          <p style="color:#aaa;font-size:13px;">Lifetime Access · All Modules Included</p>
+        </div>
+        <div style="margin-bottom:16px;">
+          <label style="display:block;font-size:13px;font-weight:700;color:#002147;margin-bottom:8px;">Your Full Name (for Certificate)</label>
+          <input type="text" id="nameInput" placeholder="e.g. Maria Santos" value="${state.nameInput}" style="border-color:${state.nameInput?'#D4AF37':'#e5e7eb'}">
+        </div>
+        <button id="payBtn" class="btn-gold" style="width:100%;padding:16px;font-size:16px;display:flex;align-items:center;justify-content:center;gap:10px;${!state.nameInput||state.paying?'opacity:.5;cursor:not-allowed;':''}">
+          ${state.paying?'<span style="display:inline-block;width:18px;height:18px;border:3px solid rgba(0,33,71,.3);border-top-color:#002147;border-radius:50%;animation:spin 1s linear infinite"></span> Processing...':`<span>⚡</span> Simulate Payment · Get Instant Access`}
+        </button>
+        <p style="text-align:center;font-size:11px;color:#bbb;margin-top:12px;">🔒 Simulated payment — no real charge. For demonstration only.</p>
+      </div>
+    </div>
+    <style>@keyframes spin{to{transform:rotate(360deg)}}</style>
+  `;
+  div.querySelector('#nameInput').addEventListener('input',e=>{state.nameInput=e.target.value;render();});
+  div.querySelector('#nameInput').addEventListener('keydown',e=>{if(e.key==='Enter')tryPay();});
+  div.querySelector('#payBtn').addEventListener('click',tryPay);
+  return div;
+}
+
+function tryPay(){
+  if(!state.nameInput.trim()||state.paying)return;
+  state.paying=true;render();
+  setTimeout(()=>{state.paid=true;state.userName=state.nameInput.trim();state.paying=false;state.screen='dashboard';render();},2000);
+}
+
+function getTotalChapters(){return MODULES.reduce((s,m)=>s+m.chapters.length,0);}
+function getTotalComplete(){return Object.values(state.progress).reduce((s,a)=>s+a.length,0);}
+function getModuleComplete(mod){return (state.progress[mod.id]||[]).length===mod.chapters.length;}
+
+function renderDashboard(){
+  const total=getTotalChapters(),done=getTotalComplete(),pct=Math.round(done/total*100);
+  const allDone=done===total;
+  const div=document.createElement('div');
+  div.style.cssText='min-height:100vh;background:#f8faff;';
+  let modCards=MODULES.map((m,mi)=>{
+    const comp=(state.progress[m.id]||[]).length,tot=m.chapters.length,p=Math.round(comp/tot*100);
+    const done2=comp===tot;
+    const prevDone=mi===0||getModuleComplete(MODULES[mi-1]);
+    const locked=!prevDone&&!done2&&mi>0;
+    return `<button onclick="openModule(${mi})" ${locked?'disabled':''} style="text-align:left;width:100%;padding:18px;border-radius:16px;border:1.5px solid ${done2?'#D4AF37':'#e5e7eb'};background:${done2?'linear-gradient(135deg,rgba(0,33,71,.03),rgba(212,175,55,.06))':'#fff'};cursor:${locked?'not-allowed':'pointer'};opacity:${locked?.55:1};transition:all .2s;display:flex;align-items:center;gap:14px;" onmouseover="if(!this.disabled)this.style.boxShadow='0 4px 20px rgba(0,33,71,.12)'" onmouseout="this.style.boxShadow='none'">
+      <div style="width:50px;height:50px;border-radius:14px;display:flex;align-items:center;justify-content:center;flex-shrink:0;background:${done2?'linear-gradient(135deg,#D4AF37,#B8960C)':'linear-gradient(135deg,#002147,#1a3a6e)'};font-size:22px;">${m.emoji}</div>
+      <div style="flex:1;min-width:0;">
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:4px;">
+          <span style="font-weight:700;font-size:15px;color:#002147;">${m.title}</span>
+          ${done2?'<span style="font-size:14px;">✅</span>':locked?'<span style="font-size:14px;">🔒</span>':''}
+        </div>
+        <p style="font-size:12px;color:#888;margin-bottom:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${m.subtitle}</p>
+        <div style="display:flex;align-items:center;gap:10px;">
+          <div class="progress-bar" style="flex:1;height:5px;"><div class="progress-fill" style="width:${p}%;"></div></div>
+          <span style="font-size:11px;font-weight:700;color:${p===100?'#16a34a':'#002147'}">${comp}/${tot}</span>
+        </div>
+      </div>
+    </button>`;
+  }).join('');
+
+  div.innerHTML=`
+    <div style="background:linear-gradient(135deg,#002147 0%,#001030 100%);padding:32px 20px 28px;">
+      <div style="max-width:680px;margin:0 auto;">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;">
+          <div style="display:flex;align-items:center;gap:10px;">
+            <div style="width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,#D4AF37,#B8960C);display:flex;align-items:center;justify-content:center;font-size:18px;">🛡️</div>
+            <span style="color:#fff;font-weight:700;font-size:16px;">Reliant VA Academy</span>
+          </div>
+          ${allDone?`<button onclick="openCert()" class="btn-gold" style="padding:10px 18px;font-size:13px;display:flex;align-items:center;gap:6px;">🏆 View Certificate</button>`:''}
+        </div>
+        <h1 style="font-size:36px;font-weight:900;color:#fff;line-height:1.2;margin-bottom:8px;">Real Estate VA<br><span style="color:#D4AF37;">Masterclass</span></h1>
+        <p style="color:rgba(255,255,255,.65);font-size:15px;margin-bottom:20px;">Master the tools, systems, and mindset of an elite Reliant Virtual Assistant.</p>
+        <div style="background:rgba(255,255,255,.1);border-radius:16px;padding:16px;border:1px solid rgba(255,255,255,.15);">
+          <div style="display:flex;justify-content:space-between;margin-bottom:10px;">
+            <span style="color:#fff;font-weight:600;">Overall Progress</span>
+            <span style="font-weight:700;color:#D4AF37;">${pct}%</span>
+          </div>
+          <div style="height:10px;background:rgba(255,255,255,.15);border-radius:99px;overflow:hidden;">
+            <div style="height:100%;width:${pct}%;background:linear-gradient(90deg,#D4AF37,#B8960C);border-radius:99px;transition:width .4s;"></div>
+          </div>
+          <p style="color:rgba(255,255,255,.5);font-size:13px;margin-top:8px;">${done} of ${total} chapters completed</p>
+        </div>
+      </div>
+    </div>
+    <div style="max-width:680px;margin:0 auto;padding:20px;">
+      ${allDone?`<div style="margin-bottom:20px;padding:20px;border-radius:16px;border:2px solid #D4AF37;background:linear-gradient(135deg,rgba(0,33,71,.04),rgba(212,175,55,.08));text-align:center;">
+        <div style="font-size:32px;margin-bottom:8px;">🎉</div>
+        <h2 style="color:#002147;font-size:20px;font-weight:900;margin-bottom:6px;">Congratulations! All Modules Complete!</h2>
+        <p style="color:#555;font-size:14px;margin-bottom:14px;">You are now a Certified Real Estate Professional VA.</p>
+        <button onclick="openCert()" class="btn-gold" style="padding:14px 28px;font-size:15px;">🏆 Claim Your Certificate</button>
+      </div>`:''}
+      <h2 style="color:#002147;font-size:18px;font-weight:700;margin-bottom:14px;">Your Learning Modules</h2>
+      <div style="display:flex;flex-direction:column;gap:10px;">${modCards}</div>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:20px;">
+        ${[['📚','Modules',`${Object.values(state.progress).filter(a=>a.length===5).length}/6`],['✅','Chapters',`${done}/${total}`],['⚡','Progress',`${pct}%`]].map(([e,l,v])=>`
+          <div style="background:#fff;border-radius:14px;padding:14px;text-align:center;box-shadow:0 2px 10px rgba(0,33,71,.07);">
+            <div style="font-size:18px;margin-bottom:4px;">${e}</div>
+            <div style="font-size:22px;font-weight:900;color:#002147;">${v}</div>
+            <div style="font-size:12px;color:#888;">${l}</div>
+          </div>`).join('')}
+      </div>
+    </div>
+  `;
+  return div;
+}
+
+function openModule(idx){state.activeModuleIdx=idx;state.screen='module';render();}
+function openCert(){state.screen='certificate';render();}
+window.openModule=openModule;window.openCert=openCert;
+
+function renderModule(){
+  const mod=MODULES[state.activeModuleIdx];
+  const completed=state.progress[mod.id]||[];
+  const allDone=completed.length===mod.chapters.length;
+  const div=document.createElement('div');
+  div.style.cssText='min-height:100vh;background:#f8faff;';
+  div.innerHTML=`
+    <div style="background:linear-gradient(135deg,#002147,#001030);padding:24px 20px;">
+      <div style="max-width:680px;margin:0 auto;">
+        <button onclick="backToDash()" style="background:none;border:none;color:rgba(255,255,255,.7);cursor:pointer;font-size:14px;display:flex;align-items:center;gap:6px;margin-bottom:16px;font-family:inherit;">← Back to Dashboard</button>
+        <div style="display:flex;align-items:center;gap:14px;">
+          <div style="width:56px;height:56px;border-radius:16px;background:rgba(212,175,55,.2);border:1px solid #D4AF37;display:flex;align-items:center;justify-content:center;font-size:26px;flex-shrink:0;">${mod.emoji}</div>
+          <div style="flex:1;">
+            <h1 style="color:#fff;font-size:24px;font-weight:900;margin-bottom:4px;">${mod.title}</h1>
+            <p style="color:rgba(255,255,255,.55);font-size:13px;margin-bottom:10px;">${mod.subtitle}</p>
+            <div style="display:flex;align-items:center;gap:10px;">
+              <div style="flex:1;height:6px;background:rgba(255,255,255,.15);border-radius:99px;"><div style="height:100%;width:${Math.round(completed.length/mod.chapters.length*100)}%;background:linear-gradient(90deg,#D4AF37,#B8960C);border-radius:99px;"></div></div>
+              <span style="font-size:12px;font-weight:700;color:#D4AF37;">${completed.length}/${mod.chapters.length}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div style="max-width:680px;margin:0 auto;padding:20px;">
+      ${allDone?`<div style="margin-bottom:16px;padding:16px;border-radius:14px;border:2px solid #D4AF37;background:rgba(212,175,55,.08);display:flex;align-items:center;gap:12px;"><span style="font-size:24px;">🏆</span><div><p style="font-weight:700;color:#002147;font-size:15px;">Module Complete!</p><p style="color:#555;font-size:13px;">You've mastered all chapters in ${mod.title}.</p></div></div>`:''}
+      <div id="chapterList"></div>
+    </div>
+  `;
+  const list=div.querySelector('#chapterList');
+  mod.chapters.forEach((ch,ci)=>{
+    const done2=completed.includes(ci);
+    const prevDone=ci===0||completed.includes(ci-1);
+    const locked=!prevDone&&!done2;
+    const btn=document.createElement('button');
+    btn.disabled=locked;
+    btn.style.cssText=`width:100%;text-align:left;padding:16px;border-radius:14px;border:1.5px solid ${done2?'#D4AF37':'#e5e7eb'};background:${done2?'linear-gradient(135deg,rgba(0,33,71,.02),rgba(212,175,55,.04))':'#fff'};cursor:${locked?'not-allowed':'pointer'};opacity:${locked?.5:1};display:flex;align-items:center;gap:14px;margin-bottom:10px;transition:all .2s;`;
+    btn.innerHTML=`
+      <div style="width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;flex-shrink:0;background:${done2?'linear-gradient(135deg,#D4AF37,#B8960C)':locked?'#f3f4f6':'linear-gradient(135deg,#002147,#1a3a6e)'};font-size:18px;">
+        ${done2?'✅':locked?'🔒':'▶️'}
+      </div>
+      <div style="flex:1;">
+        <div style="display:flex;align-items:center;gap:6px;margin-bottom:3px;">
+          <span style="font-size:11px;font-weight:700;letter-spacing:.05em;color:#D4AF37;text-transform:uppercase;">Chapter ${ci+1}</span>
+          ${done2?'<span style="font-size:11px;padding:2px 8px;border-radius:99px;background:#16a34a;color:#fff;font-weight:700;">Complete</span>':''}
+          ${locked?'<span style="font-size:11px;padding:2px 8px;border-radius:99px;background:#f3f4f6;color:#888;font-weight:700;">Locked</span>':''}
+        </div>
+        <p style="font-weight:700;color:#002147;font-size:14px;">${ch.title}</p>
+        <p style="font-size:12px;color:#888;margin-top:2px;">3 questions · Score 100% to advance</p>
+      </div>
+      ${!locked?'<span style="color:#D4AF37;font-size:18px;">›</span>':''}
+    `;
+    if(!locked) btn.addEventListener('click',()=>openChapter(ci));
+    if(!locked){btn.addEventListener('mouseover',()=>btn.style.boxShadow='0 4px 16px rgba(0,33,71,.1)');btn.addEventListener('mouseout',()=>btn.style.boxShadow='none');}
+    list.appendChild(btn);
+  });
+  return div;
+}
+
+function backToDash(){state.screen='dashboard';render();}
+function openChapter(ci){state.activeChapterIdx=ci;state.chapterView='content';state.quizAnswers={};state.quizSubmitted=false;state.quizResults=null;state.screen='chapter';render();}
+window.backToDash=backToDash;window.openChapter=openChapter;
+
+function renderChapter(){
+  const mod=MODULES[state.activeModuleIdx];
+  const ch=mod.chapters[state.activeChapterIdx];
+  const completed=state.progress[mod.id]||[];
+  const isDone=completed.includes(state.activeChapterIdx);
+  const pct=Math.round(((state.activeChapterIdx+1)/mod.chapters.length)*100);
+
+  const div=document.createElement('div');
+  div.style.cssText='min-height:100vh;background:#f8faff;';
+  div.innerHTML=`
+    <div style="position:sticky;top:0;z-index:20;background:#002147;box-shadow:0 2px 12px rgba(0,33,71,.3);">
+      <div style="max-width:680px;margin:0 auto;padding:12px 16px;display:flex;align-items:center;gap:12px;">
+        <button onclick="backToModule()" style="background:none;border:none;cursor:pointer;padding:8px;border-radius:8px;color:#D4AF37;font-size:18px;line-height:1;">←</button>
+        <div style="flex:1;">
+          <p style="font-size:11px;color:rgba(255,255,255,.5);letter-spacing:.05em;text-transform:uppercase;">Chapter ${state.activeChapterIdx+1} of ${mod.chapters.length}</p>
+          <p style="color:#fff;font-weight:700;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${ch.title}</p>
+        </div>
+        ${isDone?`<span style="font-size:12px;padding:5px 10px;border-radius:99px;background:rgba(212,175,55,.2);border:1px solid #D4AF37;color:#D4AF37;font-weight:700;">✓ Complete</span>`:''}
+      </div>
+      <div style="height:3px;background:rgba(255,255,255,.1);"><div style="height:100%;width:${pct}%;background:linear-gradient(90deg,#D4AF37,#B8960C);transition:width .3s;"></div></div>
+    </div>
+    <div style="max-width:680px;margin:0 auto;padding:20px;">
+      <div style="display:flex;gap:8px;margin-bottom:20px;">
+        <button onclick="setView('content')" class="tab-btn ${state.chapterView==='content'?'active':''}" style="display:flex;align-items:center;gap:6px;"><span>📖</span> Lesson</button>
+        <button onclick="setView('quiz')" class="tab-btn ${state.chapterView==='quiz'?'active':''}" style="display:flex;align-items:center;gap:6px;"><span>🎯</span> Quiz</button>
+      </div>
+      <div class="card" style="border-radius:20px;" id="viewContent"></div>
+    </div>
+  `;
+  window.backToModule=()=>{state.screen='module';render();};
+  window.setView=(v)=>{state.chapterView=v;if(v==='quiz'){state.quizAnswers={};state.quizSubmitted=false;state.quizResults=null;}render();};
+
+  const content=div.querySelector('#viewContent');
+  if(state.chapterView==='content'){
+    content.innerHTML=`<div style="font-family:Georgia,serif;line-height:1.75;color:#333;font-size:15px;">${ch.content.replace(/<h3>/g,'<h3 style="font-size:17px;font-weight:700;color:#002147;margin:20px 0 10px;font-family:Georgia,serif;">').replace(/<ul>/g,'<ul style="margin:10px 0 10px 20px;">').replace(/<ol>/g,'<ol style="margin:10px 0 10px 20px;">').replace(/<li>/g,'<li style="margin-bottom:6px;">').replace(/<p>/g,'<p style="margin-bottom:12px;">').replace(/<b>/g,'<b style="color:#002147;">')}</div>`;
+    if(!isDone){
+      const btn=document.createElement('button');
+      btn.className='btn-gold';
+      btn.style.cssText='width:100%;padding:16px;font-size:16px;margin-top:20px;display:flex;align-items:center;justify-content:center;gap:8px;';
+      btn.innerHTML='🎯 Take the Quiz →';
+      btn.onclick=()=>{state.chapterView='quiz';state.quizAnswers={};state.quizSubmitted=false;state.quizResults=null;render();};
+      content.appendChild(btn);
+    } else {
+      content.innerHTML+=`<div style="margin-top:20px;padding:16px;border-radius:12px;background:rgba(212,175,55,.1);border:1.5px solid #D4AF37;display:flex;align-items:center;gap:10px;"><span style="font-size:22px;">✅</span><p style="font-weight:700;color:#002147;">Chapter Completed! You've unlocked the next chapter.</p></div>`;
+    }
+  } else {
+    renderQuiz(content,ch);
+  }
+  return div;
+}
+
+function renderQuiz(container,ch){
+  const questions=ch.quiz;
+  let html=`<div style="display:flex;align-items:center;gap:12px;margin-bottom:20px;padding-bottom:16px;border-bottom:1px solid #f0f0f0;">
+    <div style="width:40px;height:40px;border-radius:10px;background:linear-gradient(135deg,#002147,#1a3a6e);display:flex;align-items:center;justify-content:center;font-size:18px;">🎯</div>
+    <div><p style="font-weight:700;color:#002147;font-size:16px;">Chapter Quiz</p><p style="font-size:13px;color:#888;">Score 100% to unlock next chapter</p></div>
+  </div>`;
+  questions.forEach((q,qi)=>{
+    const submitted=state.quizSubmitted;
+    const userAns=state.quizAnswers[qi];
+    const correct=userAns===q.ans;
+    let bgBorder='border:1.5px solid #e5e7eb;background:#f9fafb;';
+    if(submitted) bgBorder=correct?'border:2px solid #16a34a;background:#f0fdf4;':'border:2px solid #dc2626;background:#fef2f2;';
+    html+=`<div style="${bgBorder}border-radius:14px;padding:16px;margin-bottom:16px;">
+      <p style="font-weight:700;color:#002147;margin-bottom:12px;font-size:14px;">${qi+1}. ${q.q}</p>
+      <div id="opts_${qi}">
+        ${q.opts.map((opt,oi)=>{
+          let style='border:1.5px solid #e5e7eb;background:#fff;color:#333;';
+          if(!submitted && userAns===oi) style=`border:2px solid #002147;background:#002147;color:#fff;`;
+          if(submitted && oi===q.ans) style='border:2px solid #16a34a;background:#f0fdf4;color:#166534;font-weight:700;';
+          if(submitted && userAns===oi && oi!==q.ans) style='border:2px solid #dc2626;background:#fef2f2;color:#991b1b;';
+          const letter=String.fromCharCode(65+oi);
+          const letterBg=!submitted&&userAns===oi?'background:#D4AF37;color:#002147;':'background:#f0f0f0;color:#666;';
+          return `<button onclick="pickAnswer(${qi},${oi})" ${submitted?'disabled':''} style="width:100%;text-align:left;padding:11px 14px;${style}border-radius:10px;cursor:${submitted?'default':'pointer'};font-size:13px;font-family:Georgia,serif;display:flex;align-items:center;gap:10px;margin-bottom:7px;transition:all .15s;" onmouseover="${!submitted&&userAns!==oi?'this.style.borderColor=\'#D4AF37\';':''}" onmouseout="${!submitted&&userAns!==oi?`this.style.borderColor='#e5e7eb';`:''}">
+            <span style="width:22px;height:22px;border-radius:50%;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;${letterBg}">${letter}</span>
+            <span>${opt}</span>
+          </button>`;
+        }).join('')}
+      </div>
+    </div>`;
+  });
+
+  if(!state.quizSubmitted){
+    const canSubmit=Object.keys(state.quizAnswers).length===questions.length;
+    html+=`<button onclick="submitQuiz()" ${!canSubmit?'disabled':''} style="width:100%;padding:16px;border-radius:14px;font-size:16px;font-weight:700;border:none;cursor:${canSubmit?'pointer':'not-allowed'};background:${canSubmit?'linear-gradient(135deg,#D4AF37,#B8960C)':'#e5e7eb'};color:${canSubmit?'#002147':'#aaa'};font-family:inherit;transition:all .2s;">Submit Answers</button>`;
+  } else if(state.quizResults){
+    const {score,total2,pass}=state.quizResults;
+    html+=`<div class="${pass?'alert-success':'alert-fail'}" style="padding:20px;margin-top:4px;">
+      <div style="font-size:32px;margin-bottom:8px;">${pass?'🎉':'📚'}</div>
+      <p style="font-size:22px;font-weight:700;">${score}/${total2} Correct</p>
+      <p style="font-size:14px;margin-top:6px;">${pass?'Excellent! Chapter unlocked!':'Review the material and try again.'}</p>
+      ${!pass?`<button onclick="retryQuiz()" style="margin-top:12px;padding:10px 20px;border-radius:10px;background:#002147;color:#fff;border:none;cursor:pointer;font-weight:700;font-family:inherit;font-size:14px;">🔄 Try Again</button>`:''}
+    </div>`;
+  }
+  container.innerHTML=html;
+}
+
+window.pickAnswer=function(qi,oi){
+  if(state.quizSubmitted)return;
+  state.quizAnswers[qi]=oi;
+  const mod=MODULES[state.activeModuleIdx];
+  const ch=mod.chapters[state.activeChapterIdx];
+  renderQuiz(document.querySelector('#viewContent'),ch);
+};
+
+window.submitQuiz=function(){
+  const mod=MODULES[state.activeModuleIdx];
+  const ch=mod.chapters[state.activeChapterIdx];
+  const qs=ch.quiz;
+  const score=qs.filter((q,i)=>state.quizAnswers[i]===q.ans).length;
+  const pass=score===qs.length;
+  state.quizSubmitted=true;
+  state.quizResults={score,total2:qs.length,pass};
+  if(pass){
+    const ci=state.activeChapterIdx;
+    if(!state.progress[mod.id].includes(ci)){
+      state.progress[mod.id]=[...state.progress[mod.id],ci];
+    }
+    setTimeout(()=>{state.chapterView='content';render();},1800);
+  }
+  const content=document.querySelector('#viewContent');
+  if(content){renderQuiz(content,ch);}
+};
+
+window.retryQuiz=function(){
+  state.quizAnswers={};state.quizSubmitted=false;state.quizResults=null;
+  const mod=MODULES[state.activeModuleIdx];
+  const ch=mod.chapters[state.activeChapterIdx];
+  renderQuiz(document.querySelector('#viewContent'),ch);
+};
+
+function renderCertificate(){
+  const div=document.createElement('div');
+  div.style.cssText='min-height:100vh;background:linear-gradient(135deg,#002147,#001030);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px;';
+  div.innerHTML=`
+    <div class="cert-wrap" style="width:100%;max-width:660px;">
+      <div class="cert-inner">
+        <div style="text-align:center;margin-bottom:24px;">
+          <div style="width:72px;height:72px;border-radius:50%;background:linear-gradient(135deg,#002147,#1a3a6e);display:flex;align-items:center;justify-content:center;margin:0 auto 16px;font-size:32px;">🏆</div>
+          <p style="font-size:11px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:#D4AF37;margin-bottom:6px;">Reliant Real Estate Operations</p>
+          <h1 style="font-size:32px;font-weight:900;color:#002147;margin-bottom:8px;font-family:Georgia,serif;">Certificate of Excellence</h1>
+          <div style="width:100px;height:2px;background:linear-gradient(90deg,transparent,#D4AF37,transparent);margin:0 auto;"></div>
+        </div>
+        <div style="text-align:center;margin-bottom:28px;">
+          <p style="color:#888;font-size:15px;margin-bottom:12px;">This is to certify that</p>
+          <h2 style="font-size:40px;font-weight:900;color:#002147;font-family:Georgia,serif;border-bottom:3px solid #D4AF37;display:inline-block;padding-bottom:8px;">${state.userName}</h2>
+          <p style="color:#888;font-size:15px;margin-top:16px;margin-bottom:8px;">has successfully completed the</p>
+          <p style="font-size:22px;font-weight:700;color:#002147;margin-bottom:8px;">Real Estate VA Masterclass</p>
+          <p style="color:#666;font-size:13px;line-height:1.6;margin-bottom:20px;">demonstrating mastery of all 6 core modules including CRM Operations,<br>Project Management, Contract Law, Lead Lifecycle, VA Mindset & Agent Communications.</p>
+          <div style="display:inline-flex;align-items:center;gap:8px;padding:12px 24px;border-radius:99px;background:linear-gradient(135deg,#002147,#1a3a6e);">
+            <span style="font-size:16px;">🛡️</span>
+            <span style="font-weight:700;color:#D4AF37;letter-spacing:.08em;font-size:13px;text-transform:uppercase;">Certified Real Estate Professional VA</span>
+          </div>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:flex-end;padding-top:20px;border-top:1px solid #eee;">
+          <div style="text-align:center;">
+            <div style="width:140px;border-bottom:2px solid #002147;margin-bottom:6px;"></div>
+            <p style="font-size:12px;color:#888;">Reliant Operations Director</p>
+          </div>
+          <div style="text-align:center;">
+            <div style="display:flex;justify-content:center;gap:2px;margin-bottom:4px;">⭐⭐⭐⭐⭐</div>
+            <p style="font-size:11px;color:#aaa;">${new Date().toLocaleDateString('en-US',{year:'numeric',month:'long',day:'numeric'})}</p>
+          </div>
+          <div style="text-align:center;">
+            <div style="width:140px;border-bottom:2px solid #002147;margin-bottom:6px;"></div>
+            <p style="font-size:12px;color:#888;">Certification Authority</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="no-print" style="display:flex;gap:12px;margin-top:24px;">
+      <button onclick="window.print()" class="btn-gold" style="padding:14px 24px;font-size:15px;display:flex;align-items:center;gap:8px;">🖨️ Print Certificate</button>
+      <button onclick="backToDash()" class="btn-navy" style="padding:14px 24px;font-size:15px;display:flex;align-items:center;gap:8px;">🏠 Back to Dashboard</button>
+    </div>
+    <style>@media print{.no-print{display:none!important}body{background:#fff!important}}</style>
+  `;
+  return div;
+}
+
+render();
+</script>
+</body>
+</html>
